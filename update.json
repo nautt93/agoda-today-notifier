@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "1.7.32",
-  "url": "https://github.com/nautt93/agoda-today-notifier/releases/download/v1.7.32/Booking-Checkin-Hom-Nay-1.7.32.exe",
-  "sha256": "4f4c8e6c52a55227da5cdf2417960558e24b1e210c5d85e58d3cb1f6c716a21b",
-  "size": 25517868,
-  "notes": "Booking.com đọc thêm xác nhận do Exely gửi, gồm mã booking, tên khách, hạng và số lượng phòng, ngày đến/đi và tổng tiền trong email. Dùng chung popup, bảng, âm riêng, F92 và định dạng sao chép Excel 9 cột. Chỉ báo booking mới check-in hôm nay; thư Booking.com và Exely cùng mã không báo trùng. Đọc trực tiếp từ Inbox, không cần trình duyệt hay OTP.",
-  "signature": "iHZ69KSzhiMqj3nU/3khtrSDNsm766N7nx1fCwJt8GA864clTXtluB6gSluRkDjqGf1d+RKOnKwx5GEVMwEWDA=="
+  "version": "1.7.33",
+  "url": "https://github.com/nautt93/agoda-today-notifier/releases/download/v1.7.33/Booking-Checkin-Hom-Nay-1.7.33.exe",
+  "sha256": "82111859c802d9bc9ff4554393b62ff4d1b1808e3e1e72a7bac1aca6b46ca150",
+  "size": 25518326,
+  "notes": "Sao chép Excel từ popup và lịch sử cho cả 5 nguồn giờ có 10 cột. Khi dán từ cột A, Tổng tiền ở cột F, ba ô G, H, I để trống, và Nguồn khách kèm hạng phòng và số phòng ở cột J.",
+  "signature": "sP+ulvigsEzZo7H0epf7X9cguAqpXcbLI3HedmETK80F318dBHgaF1YBf9yHIeolBOyH5jFwJuHIdkCug6nJDQ=="
 }
