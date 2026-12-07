@@ -314,7 +314,7 @@ def test_p12_to_p13_rereads_processed_trip_latest_twenty_once_preserves_cursor_p
     assert monitor.scan_mailbox() == 0 and fetched == [] and state.mailbox_read_position(key) == (100, [])
 
 
-def test_trip_source_identity_isolated_and_clipboard_keeps_original_nine_columns(tmp_path):
+def test_trip_source_identity_isolated_and_clipboard_uses_ten_columns(tmp_path):
     state = StateStore(tmp_path / "state.json")
     for source in ("Agoda", "Expedia", "Traveloka", "Trip"):
         event = BookingEvent(source=source, booking_id=IDENTIFIER, checkin_date=ARRIVAL, guest_name="Synthetic Guest")
@@ -324,4 +324,4 @@ def test_trip_source_identity_isolated_and_clipboard_keeps_original_nine_columns
     assert len(state.history()) == 4
     event = BookingEvent(source="Trip", booking_id=IDENTIFIER, guest_name="TRẦN/LINH", checkin_date=ARRIVAL,
                          checkout_date=date(2026, 10, 7), room_type="Deluxe Double Room x2", total_revenue="VND 800,000.00")
-    assert excel_tsv(event).split("\t") == ["", "TRẦN/LINH", "5", "7", "2", "800000", "", "", "Trip Deluxe Double Room x2"]
+    assert excel_tsv(event).split("\t") == ["", "TRẦN/LINH", "5", "7", "2", "800000", "", "", "", "Trip Deluxe Double Room x2"]

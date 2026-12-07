@@ -142,7 +142,7 @@ def test_native_booking_com_details_copy_close_and_next_source_audio(tmp_path, m
         next_copy, next_close = popup_action_buttons(instance.active_popup)
         assert next_copy.cget("text") == "Sao chép"
         next_copy.invoke()
-        assert root.clipboard_get() == excel_tsv(following) and len(root.clipboard_get().split("\t")) == 9
+        assert root.clipboard_get() == excel_tsv(following) and len(root.clipboard_get().split("\t")) == 10
         _assert_popup_content_contained(instance.active_popup)
         _screenshot("agoda-popup-after-booking-com.png", instance.active_popup)
         next_close.invoke()

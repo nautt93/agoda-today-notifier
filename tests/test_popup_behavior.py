@@ -42,7 +42,7 @@ def test_booking_com_short_email_copies_excel_with_missing_fields_blank():
     instance = popup_app(alert)
     popup = instance.active_popup
     instance.copy_active_alert()
-    instance.root.clipboard_append.assert_called_once_with(f"\t\t{date.today().day}\t\t\t\t\t\tBooking.com")
+    instance.root.clipboard_append.assert_called_once_with(f"\t\t{date.today().day}\t\t\t\t\t\t\tBooking.com")
     instance.copy_feedback_var.set.assert_called_once_with("Đã sao chép • Mở Excel và nhấn Ctrl+V")
     instance.set_status.assert_called_once_with("Đã sao chép booking sang Excel")
     assert instance.active_alert is alert and instance.active_popup is popup and instance.sound_active
@@ -53,13 +53,14 @@ def test_booking_com_short_email_copies_excel_with_missing_fields_blank():
 
 
 @pytest.mark.parametrize("source", ["Agoda", "Expedia", "Traveloka", "Trip", "Booking.com"])
-def test_all_sources_keep_exact_nine_column_copy_and_popup_sound(source):
+def test_all_sources_copy_ten_columns_with_three_blanks_after_amount(source):
     alert = event(source)
     instance = popup_app(alert)
     instance.copy_active_alert()
     expected = excel_tsv(alert)
-    assert len(expected.split("\t")) == 9
     instance.root.clipboard_append.assert_called_once_with(expected)
+    cells = instance.root.clipboard_append.call_args.args[0].split("\t")
+    assert cells[5:] == ["800000", "", "", "", f"{source} Deluxe Room x2"]
     instance.copy_feedback_var.set.assert_called_once_with("Đã sao chép • Mở Excel và nhấn Ctrl+V")
     instance.stop_sound.assert_not_called()
     instance.state.acknowledge.assert_not_called()

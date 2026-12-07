@@ -1,4 +1,4 @@
-"""The nine-column clipboard layout used by the original 1.5.5 app."""
+"""Excel clipboard rows with three blank columns after the total."""
 
 import re
 
@@ -48,6 +48,7 @@ def excel_tsv(alert: BookingEvent) -> str:
         str(alert.checkout_date.day) if alert.checkout_date else "",
         str(alert.nights) if alert.nights is not None else "",
         excel_amount_value(alert.total_revenue),
+        "",
         "",
         "",
         sanitize_excel_cell(room_note),

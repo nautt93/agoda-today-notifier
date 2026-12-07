@@ -106,7 +106,7 @@ def test_legacy_no_booking_id_restores_popup_and_excel_and_keeps_next_arrival(tm
         copy, close = popup_action_buttons(app.active_popup)
         copy.invoke()
         assert root.clipboard_get() == excel_tsv(BookingEvent.from_dict(record))
-        assert len(root.clipboard_get().split("\t")) == 9
+        assert len(root.clipboard_get().split("\t")) == 10
         assert root.clipboard_get().endswith("Agoda Deluxe x1") and app.sound_active
         close.invoke()
         root.update()
@@ -298,7 +298,7 @@ def test_expedia_print_preview_buttons_context_and_tray_do_not_acknowledge(tmp_p
         assert app.print_preview is None and app.print_preview_image is None and app.print_preview_photo is None
         assert root.state() == "withdrawn" and app.active_alert is data.booking and app.sound_active
         copy_button.invoke()
-        assert root.clipboard_get().split("\t")[8].startswith("Expedia Superior Double Room")
+        assert root.clipboard_get().split("\t")[9].startswith("Expedia Superior Double Room")
         assert "4111" not in root.clipboard_get() and "CVV" not in root.clipboard_get()
         close_button.invoke()
         assert not app.sound_active
@@ -496,7 +496,7 @@ def test_main_page_only_today_with_settings_and_selected_excel(tmp_path, monkeyp
         app.history_tree.selection_set(items[1])
         app.history_menu.invoke(0)
         assert root.clipboard_get().split("\t")[1] == "SECOND GUEST"
-        assert root.clipboard_get().split("\t")[8] == "Expedia Deluxe Double Room x1"
+        assert root.clipboard_get().split("\t")[9] == "Expedia Deluxe Double Room x1"
         assert "\n" not in root.clipboard_get()  # Selected row only, never copy all.
 
         screenshot_dir = os.environ.get("BOOKING_UI_SCREENSHOT_DIR")
@@ -650,9 +650,9 @@ def test_email_to_visible_popup_while_minimized_even_if_sound_fails(tmp_path, mo
             )
         copy_button.invoke()
         cells = root.clipboard_get().split("\t")
-        assert len(cells) == 9
+        assert len(cells) == 10
         assert cells[0] == "" and cells[1] == guest
-        assert cells[6:9] == ["", "", f"{source} {room}"]
+        assert cells[6:] == ["", "", "", f"{source} {room}"]
         if source == "Expedia":
             assert cells[2:6] == [str(date.today().day), str((date.today() + timedelta(days=1)).day), "1", "345487"]
         assert app.active_popup is not None  # Copy does not dismiss the alert.
@@ -790,7 +790,7 @@ def test_repaired_pending_details_update_same_popup_queue_and_excel(tmp_path, mo
         app.copy_active_alert()
         cells = root.clipboard_get().split("\t")
         assert cells[1] == "Minh Trần"
-        assert cells[8] == f"{source} Bunk Bed in Mixed Dormitory Room x1"
+        assert cells[9] == f"{source} Bunk Bed in Mixed Dormitory Room x1"
         app.acknowledge_alert()
         assert state.history()[0]["guest_name"] == "Minh Trần"
         assert state.history()[0]["room_type"] == "Bunk Bed in Mixed Dormitory Room x1"

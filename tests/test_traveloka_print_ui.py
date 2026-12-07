@@ -217,7 +217,7 @@ def test_traveloka_popup_print_context_transient_preview_and_tray_are_independen
         assert root.state() == "withdrawn" and app.active_alert is data.booking and app.sound_active
         copy_button.invoke()
         clipboard = root.clipboard_get()
-        assert len(clipboard.split("\t")) == 9 and clipboard.split("\t")[-1].startswith("Traveloka ")
+        assert len(clipboard.split("\t")) == 10 and clipboard.split("\t")[-1].startswith("Traveloka ")
         assert "4111" not in clipboard and "CVV" not in clipboard
         serialized = state.path.read_text(encoding="utf-8")
         assert "4111" not in serialized and "cvv" not in serialized.lower() and "card" not in serialized.lower()

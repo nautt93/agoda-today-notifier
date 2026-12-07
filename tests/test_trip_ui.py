@@ -142,7 +142,7 @@ def test_trip_popup_hidden_main_has_only_two_large_buttons_copy_keeps_exact_mp3_
         assert app.active_menu.index("end") == 0 and "Sao chép" in app.active_menu.entrycget(0, "label")
         copy, close = buttons
         copy.invoke()
-        assert root.clipboard_get() == excel_tsv(event) and len(root.clipboard_get().split("\t")) == 9
+        assert root.clipboard_get() == excel_tsv(event) and len(root.clipboard_get().split("\t")) == 10
         assert root.clipboard_get().endswith("Trip Deluxe Double Room x2")
         assert app.sound_active and not state.is_acknowledged(event)
         assert [call.args[0] for call in send.call_args_list if call.args[0].startswith("open ")] == opens

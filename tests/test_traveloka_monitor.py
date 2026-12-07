@@ -122,7 +122,7 @@ def test_anonymized_traveloka_template_reaches_pending_popup_with_full_name_room
     assert alert.guest_name == "Linh Trần" and alert.room_type == "Deluxe Double - ROOM ONLY x2"
     assert alert.checkin_date == date(2026, 10, 4) and alert.checkout_date == date(2026, 10, 6)
     assert alert.total_revenue == "VND 800,000"
-    assert excel_tsv(alert).split("\t") == ["", "Linh Trần", "4", "6", "2", "800000", "", "", "Traveloka Deluxe Double - ROOM ONLY x2"]
+    assert excel_tsv(alert).split("\t") == ["", "Linh Trần", "4", "6", "2", "800000", "", "", "", "Traveloka Deluxe Double - ROOM ONLY x2"]
     assert state.pending_for_date(FixedDate.today())[0].to_dict() == alert.to_dict()
     assert monitor.scan_mailbox() == 0 and len(emitted_alerts(events)) == 1
 

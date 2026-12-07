@@ -1270,7 +1270,7 @@ class BookingNotifierApp:
             ).pack(side="left", fill="x", expand=True)
             if index < len(rows) - 1:
                 tk.Frame(info_card, bg="#E8E2D8", height=1).pack(fill="x", pady=(2, 0))
-        self.copy_feedback_var = tk.StringVar(master=popup, value="Chép 9 cột mẫu cũ (STT trống) • Dán từ cột A trong Excel")
+        self.copy_feedback_var = tk.StringVar(master=popup, value="Chép 10 cột (STT trống) • Dán từ cột A trong Excel")
         tk.Label(
             footer, textvariable=self.copy_feedback_var, bg=self.COLORS["surface"], fg=self.COLORS["muted"],
             font=("Segoe UI", 9), wraplength=560, justify="left",

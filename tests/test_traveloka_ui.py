@@ -19,11 +19,11 @@ from booking_notifier.models import BookingEvent
 from booking_notifier.state import StateStore
 
 
-def test_traveloka_excel_keeps_original_nine_column_layout_and_full_room_note():
+def test_traveloka_excel_uses_ten_columns_and_full_room_note():
     event = BookingEvent(source="Traveloka", booking_id="20261234000001", guest_name="Synthetic Full Guest",
                          checkin_date=date(2026, 10, 4), checkout_date=date(2026, 10, 6),
                          room_type="Deluxe Double Room x2", total_revenue="VND 400,000")
-    assert excel_tsv(event).split("\t") == ["", "Synthetic Full Guest", "4", "6", "2", "400000", "", "", "Traveloka Deluxe Double Room x2"]
+    assert excel_tsv(event).split("\t") == ["", "Synthetic Full Guest", "4", "6", "2", "400000", "", "", "", "Traveloka Deluxe Double Room x2"]
     event.room_type = "Traveloka Deluxe Double Room x2"
     assert excel_tsv(event).split("\t")[-1] == event.room_type
 
@@ -127,7 +127,7 @@ def test_traveloka_popup_tray_copy_close_and_queued_provider_mp3s(tmp_path, monk
             copy, close = large_actions(app.active_popup)
             copy.invoke()
             assert root.clipboard_get() == excel_tsv(event)
-            assert len(root.clipboard_get().split("\t")) == 9
+            assert len(root.clipboard_get().split("\t")) == 10
             assert root.clipboard_get().endswith(f"{event.source} Deluxe Double Room x2")
             assert not state.is_acknowledged(event) and app.sound_active
             close.invoke()

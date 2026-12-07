@@ -86,7 +86,7 @@ def test_exely_confirmation_uses_ota_id_named_vietnamese_dates_full_name_rooms_a
     assert (event.checkin_date, event.checkout_date, event.nights) == (date(2026, 11, 18), date(2026, 11, 19), 1)
     assert event.guest_name == "Lê Minh Anh" and event.room_type == "Deluxe Twin City View x1"
     assert format_revenue(event.total_revenue) == "VND 420,500.00"
-    assert excel_tsv(event) == "\tLê Minh Anh\t18\t19\t1\t420500\t\t\tBooking.com Deluxe Twin City View x1"
+    assert excel_tsv(event) == "\tLê Minh Anh\t18\t19\t1\t420500\t\t\t\tBooking.com Deluxe Twin City View x1"
     assert not any(value in str(event.to_dict()) for value in ("fictional-guest@example.invalid", "synthetic-card-link", "5550000099"))
 
 
