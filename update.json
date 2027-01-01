@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "1.7.33",
-  "url": "https://github.com/nautt93/agoda-today-notifier/releases/download/v1.7.33/Booking-Checkin-Hom-Nay-1.7.33.exe",
-  "sha256": "82111859c802d9bc9ff4554393b62ff4d1b1808e3e1e72a7bac1aca6b46ca150",
-  "size": 25518326,
-  "notes": "Sao chép Excel từ popup và lịch sử cho cả 5 nguồn giờ có 10 cột. Khi dán từ cột A, Tổng tiền ở cột F, ba ô G, H, I để trống, và Nguồn khách kèm hạng phòng và số phòng ở cột J.",
-  "signature": "sP+ulvigsEzZo7H0epf7X9cguAqpXcbLI3HedmETK80F318dBHgaF1YBf9yHIeolBOyH5jFwJuHIdkCug6nJDQ=="
+  "version": "1.7.34",
+  "url": "https://github.com/nautt93/agoda-today-notifier/releases/download/v1.7.34/Booking-Checkin-Hom-Nay-1.7.34.exe",
+  "sha256": "8206dfcfe14e15d14a5ec658c56ec10b4473592c525a56b15e00ef8746a7260d",
+  "size": 25518284,
+  "notes": "Đọc được ngày ghi bằng tháng Giêng và tháng Chạp trong thư xác nhận Booking.com do Exely gửi. App thử lại các thư đang chờ đọc và chỉ báo đặt phòng mới có ngày nhận phòng hôm nay.",
+  "signature": "Wc3Hwq5jKo9f6SLpBXm0mLVVlyKybzamU9s6FqDx9zkf8OqPAR69JrK6kj9QQnyIMExDfw1qn/EKJyXBADdiBg=="
 }
