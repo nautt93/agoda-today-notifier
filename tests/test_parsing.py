@@ -195,6 +195,7 @@ def test_hotel_collect_total_booking_amount_is_supported():
         ("10/04/2026", "Expedia", date(2026, 10, 4)),
         ("04/10/2026", "Agoda", date(2026, 10, 4)),
         ("September 30, 2026", "Expedia", date(2026, 9, 30)),
+        ("31 tháng Chạp 2026", "Booking.com", date(2026, 12, 31)),
     ],
 )
 def test_date_formats(value, source, expected):

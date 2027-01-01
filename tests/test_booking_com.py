@@ -356,3 +356,36 @@ def test_upgrade_rereads_recent_exely_once_and_only_alerts_today_booking(tmp_pat
     assert not state.data["parse_failures"]
     assert monitor.scan_mailbox() == 0 and fetched == [3, 2, 1]
     assert searches == [("UID", "4:*"), ("1:*",), ("UID", "4:*")]
+
+
+def test_exely_january_confirmation_retries_and_alerts_once(tmp_path, monkeypatch):
+    from test_trip_monitor import alerts, fake_inbox, monitor_for
+
+    from booking_notifier import mail_monitor
+
+    class NewYearsDay(date):
+        @classmethod
+        def today(cls):
+            return cls(2027, 1, 1)
+
+    monkeypatch.setattr(mail_monitor, "date", NewYearsDay)
+    html = EXELY_TEMPLATE.read_text(encoding="utf-8")
+    html = html.replace("18 Tháng Mười Một 2026", "01 Tháng Giêng 2027")
+    html = html.replace("19 Tháng Mười Một 2026", "04 Tháng Giêng 2027")
+    message = exely_message(html=html)
+    message.replace_header("Date", "Fri, 01 Jan 2027 14:42:34 +0700")
+    fetched, _ = fake_inbox(monkeypatch, {1: message.as_bytes()})
+    monitor, state, events = monitor_for(tmp_path)
+    key = f"incremental:v1:{monitor.identity_hash}:123"
+    message_key = mail_monitor.mailbox_message_key(monitor.identity_hash, str(message["Message-ID"]))
+    state.stage_mailbox_reads(key, [1], parser_version=PARSER_STATE_VERSION)
+    state.record_parse_failure(message_key, "Mẫu email booking chưa đọc đủ dữ liệu")
+
+    assert monitor.scan_mailbox() == 1
+    event, = alerts(events)
+    assert event.source == "Booking.com" and event.booking_id == IDENTIFIER
+    assert (event.checkin_date, event.checkout_date, event.nights) == (date(2027, 1, 1), date(2027, 1, 4), 3)
+    assert not state.data["parse_failures"]
+    assert state.mailbox_read_position(key) == (1, [])
+    assert monitor.scan_mailbox() == 0 and fetched == [1]
+    assert alerts(events) == [event]
